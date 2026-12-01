@@ -351,11 +351,10 @@
       transition: transform 0.25s ease, box-shadow 0.25s ease;
     }
 
-    .project-featured:hover {
-      transform: translateY(-5px);
-      box-shadow: 0 18px 40px rgba(32, 61, 48, 0.10);
+    .project-featured + .project-featured {
+    margin-top: 32px;
     }
-
+    
     .project-image-wrap {
       position: relative;
       overflow: hidden;
@@ -853,6 +852,55 @@
         </div>
       </a>
 
+   <!-- PROJECT 02 -->
+<a href="education-spending.html" class="project-featured">
+
+  <div class="project-image-wrap">
+    <img
+      src="education-spending-report-1.png"
+      alt="Power BI dashboard for Regional Education Spending Profile"
+      class="project-dashboard-preview"
+      loading="lazy"
+    >
+    <span class="preview-label">Project 02 · Power BI</span>
+  </div>
+
+  <div class="project-content">
+
+    <div class="project-meta">
+      <span class="project-tag">Power BI</span>
+      <span class="project-tag">[Power Query]</span>
+      <span class="project-tag">[DAX]</span>
+      <span class="project-tag">Data Visualization</span>
+    </div>
+
+    <h3>Regional Education Spending Profile</h3>
+
+    <p class="project-description">
+      How does education spending differ across regions, and what does
+      it look like relative to [GDP / population / outcomes]? This project
+      compares [regions or countries] to highlight [gaps, trends, or outliers].
+    </p>
+
+    <div class="project-stats">
+      <div class="project-stat">
+        <span class="project-stat-label">[Stat label]</span>
+        <strong>[value]</strong>
+      </div>
+      <div class="project-stat">
+        <span class="project-stat-label">[Stat label]</span>
+        <strong>[value]</strong>
+      </div>
+    </div>
+
+    <div class="project-bottom">
+      <span class="project-tools">Power BI · [Power Query] · [DAX]</span>
+      <span class="project-link">Explore project <span>↗</span></span>
+    </div>
+
+  </div>
+</a>
+
       <div class="other-projects">
         <strong>More projects coming soon.</strong>
         <p>
@@ -865,7 +913,7 @@
   </section>
 
   <!-- CONTACT -->
-  <section id="contact">
+  <section id="contact">  <section id="contact">
     <div class="container">
 
       <div class="section-heading">
