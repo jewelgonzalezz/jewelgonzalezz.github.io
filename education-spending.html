@@ -1,339 +1,73 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <meta name="description" content="Regional Education Spending Profile: a Power BI project by Jewel.">
-  <title>Regional Education Spending Profile | Jewel</title>
-
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Playfair+Display:wght@400;500;600;700&display=swap" rel="stylesheet">
-
-  <style>
-    :root {
-      --forest: #203d30;
-      --forest-light: #315744;
-      --sage-light: #e5e9de;
-      --cream: #f7f5ee;
-      --brass: #ae8b55;
-      --ink: #26362d;
-      --muted: #68756b;
-      --white: #fffefa;
-      --border: #dedfd4;
-    }
-
-    * { margin: 0; padding: 0; box-sizing: border-box; }
-
-    html { scroll-behavior: smooth; }
-
-    body {
-      font-family: 'DM Sans', sans-serif;
-      background: var(--cream);
-      color: var(--ink);
-      line-height: 1.7;
-    }
-
-    a { color: inherit; text-decoration: none; }
-    img { max-width: 100%; }
-
-    .container { width: min(1120px, 90%); margin: 0 auto; }
-    .narrow { width: min(760px, 90%); margin: 0 auto; }
-
-    h1, h2, h3 {
-      font-family: 'Playfair Display', serif;
-      font-weight: 500;
-      line-height: 1.2;
-      color: var(--forest);
-    }
-
-    /* NAV */
-    nav {
-      position: sticky;
-      top: 0;
-      z-index: 10;
-      background: rgba(247, 245, 238, 0.96);
-      backdrop-filter: blur(12px);
-      border-bottom: 1px solid var(--border);
-    }
-
-    .nav-inner {
-      min-height: 76px;
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: 24px;
-    }
-
-    .logo {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.5rem;
-      font-weight: 700;
-      color: var(--forest);
-    }
-
-    .back-link {
-      font-size: 0.9rem;
-      color: var(--muted);
-      transition: color 0.2s ease;
-    }
-
-    .back-link:hover { color: var(--brass); }
-
-    /* PROJECT HEADER */
-    .project-header { padding: 80px 0 40px; }
-
-    .project-tags {
-      display: flex;
-      flex-wrap: wrap;
-      gap: 10px;
-      margin-bottom: 20px;
-    }
-
-    .tag {
-      padding: 5px 10px;
-      border: 1px solid var(--border);
-      border-radius: 3px;
-      color: var(--forest);
-      font-size: 0.75rem;
-      font-weight: 600;
-    }
-
-    .project-header h1 {
-      font-size: clamp(2.4rem, 5vw, 4rem);
-      letter-spacing: -0.02em;
-      margin-bottom: 18px;
-    }
-
-    .lead {
-      max-width: 680px;
-      font-size: 1.1rem;
-      color: var(--muted);
-    }
-
-    /* DASHBOARD IMAGE */
-    .dashboard-wrap {
-      background: #e6e5d9;
-      border: 1px solid var(--border);
-      border-radius: 8px;
-      overflow: hidden;
-    }
-
-    .dashboard-wrap img { display: block; width: 100%; height: auto; }
-
-    .dashboard-link {
-      display: inline-block;
-      margin-top: 14px;
-      color: var(--forest);
-      font-weight: 700;
-      font-size: 0.9rem;
-    }
-
-    /* STATS */
-    .stats {
-      display: grid;
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-      gap: 16px;
-      margin: 48px auto 0;
-    }
-
-    .stat {
-      padding: 20px;
-      background: var(--white);
-      border: 1px solid var(--border);
-      border-radius: 4px;
-    }
-
-    .stat-label {
-      display: block;
-      color: var(--muted);
-      font-size: 0.73rem;
-      font-weight: 700;
-      letter-spacing: 0.07em;
-      text-transform: uppercase;
-      margin-bottom: 5px;
-    }
-
-    .stat strong {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.9rem;
-      font-weight: 500;
-      color: var(--forest);
-    }
-
-    /* CONTENT */
-    .content { padding: 70px 0 90px; }
-
-    .content h2 {
-      font-size: clamp(1.7rem, 3vw, 2.2rem);
-      margin: 48px 0 14px;
-    }
-
-    .content h2:first-child { margin-top: 0; }
-
-    .content p { color: var(--muted); margin-bottom: 16px; }
-
-    .content ul { margin: 0 0 16px 22px; color: var(--muted); }
-    .content li { margin-bottom: 8px; }
-    .content li strong { color: var(--forest); }
-
-    .links { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; }
-
-    .button {
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-height: 48px;
-      padding: 12px 22px;
-      border: 1px solid var(--forest);
-      border-radius: 4px;
-      font-size: 0.9rem;
-      font-weight: 600;
-      transition: transform 0.2s ease, background 0.2s ease;
-    }
-
-    .button:hover { transform: translateY(-2px); }
-    .button-primary { background: var(--forest); color: var(--white); }
-    .button-primary:hover { background: var(--forest-light); }
-    .button-outline { color: var(--forest); }
-    .button-outline:hover { background: var(--sage-light); }
-
-    /* FOOTER */
-    footer {
-      padding: 24px 0;
-      background: #192f25;
-      color: #c6d0c6;
-      font-size: 0.82rem;
-    }
-
-    .footer-inner {
-      display: flex;
-      justify-content: space-between;
-      flex-wrap: wrap;
-      gap: 12px;
-    }
-
-    @media (max-width: 700px) {
-      .stats { grid-template-columns: 1fr; }
-      .project-header { padding: 55px 0 30px; }
-      .button { width: 100%; }
-    }
-  </style>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Regional Education Spending Profile | Jewel</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
 </head>
-
 <body>
 
-  <nav>
-    <div class="container nav-inner">
-      <a class="logo" href="index.html">Jewel.</a>
-      <a class="back-link" href="index.html#projects">← Back to projects</a>
+<nav><div class="wrap nav">
+  <a class="brand" href="index.html">Jewel</a>
+  <div class="links"><a href="index.html#projects">← Projects</a></div>
+</div></nav>
+
+<header class="ph"><div class="wrap">
+  <span class="label">Case study · Power BI</span>
+  <h1>Regional Education Spending Profile</h1>
+  <p>Comparison of government education expenditure, measured as a percentage of GDP, across countries and regions.</p>
+</div></header>
+
+<main>
+  <div class="wrap">
+    <div class="shot"><img src="education-spending-report-1.png" alt="Power BI dashboard: Regional Education Spending Profile"></div>
+    <div class="stats">
+      <div class="stat"><span>Average spending</span><strong>4.34% of GDP</strong></div>
+      <div class="stat"><span>Highest spender</span><strong>Tuvalu, 16.39%</strong></div>
+      <div class="stat"><span>Typical range</span><strong>3% to 6%</strong></div>
     </div>
-  </nav>
+  </div>
 
-  <header class="project-header">
-    <div class="container">
-      <div class="project-tags">
-        <span class="tag">Power BI</span>
-        <span class="tag">[Power Query]</span>
-        <span class="tag">[DAX]</span>
-        <span class="tag">Data Visualization</span>
-      </div>
+  <div class="body">
+    <h2>Objective</h2>
+    <p>Determine how education spending differs across countries and regions, and identify outliers.</p>
 
-      <h1>Regional Education Spending Profile</h1>
+    <h2>Data and methods</h2>
+    <p>Source: <a href="https://www.kaggle.com/datasets/muhammadshehroz98/government-expenditure-on-education-eda" target="_blank" rel="noopener noreferrer"><u>Government Expenditure on Education (Kaggle)</u></a>. The metric is government expenditure on education as a percentage of GDP.</p>
+    <p>Power Query: [cleaning steps]. DAX: [measures created].</p>
 
-      <p class="lead">
-        [One or two sentences: what the project compares and why it matters.
-        Example: How does education spending differ across regions, and how
-        does it relate to outcomes?]
-      </p>
+    <h2>Dashboard contents</h2>
+    <ul>
+      <li><strong>Distribution histogram:</strong> number of countries by spending level.</li>
+      <li><strong>Country ranking:</strong> highest spending countries.</li>
+      <li><strong>Regional comparison:</strong> average spending by region.</li>
+      <li><strong>Yearly trend:</strong> average spending over time.</li>
+    </ul>
+
+    <h2>Findings</h2>
+    <ul>
+      <li>The average across countries is 4.34% of GDP. Most countries fall between 3% and 6%.</li>
+      <li>The distribution is right-skewed. Few countries spend above 8% to 10% of GDP.</li>
+      <li>Tuvalu has the highest spending at 16.39% of GDP. Kiribati and Micronesia also rank near the top, and several top-ranked countries are small island states.</li>
+      <li>Average spending differs by region. Sub-Saharan Africa ranks among the higher-spending regions, and North America ranks lower as a share of GDP.</li>
+      <li>The yearly trend is uneven: a mid-period peak, a decline, then a recent recovery.</li>
+    </ul>
+
+    <h2>Limitations</h2>
+    <p>Spending as a share of GDP does not show absolute spending per student. Small economies can produce high percentages. The analysis does not test why regions differ, and it does not measure education outcomes.</p>
+
+    <div class="row">
+      <a class="btn dark" href="https://github.com/jewelgonzalezz/jewelgonzalezz.github.io" target="_blank" rel="noopener noreferrer">GitHub</a>
+      <a class="btn" href="index.html#projects">Back to projects</a>
     </div>
-  </header>
+  </div>
+</main>
 
-  <main>
-    <div class="container">
-      <div class="dashboard-wrap">
-        <img
-          src="education-spending-report-1.png"
-          alt="Power BI dashboard for Regional Education Spending Profile"
-        >
-      </div>
-
-      <!-- Optional: delete this link if you don't have a PDF -->
-      <a class="dashboard-link" href="education-spending-report.pdf" target="_blank" rel="noopener noreferrer">
-        View full dashboard as PDF ↗
-      </a>
-
-      <div class="stats">
-        <div class="stat">
-          <span class="stat-label">[Stat label]</span>
-          <strong>[value]</strong>
-        </div>
-        <div class="stat">
-          <span class="stat-label">[Stat label]</span>
-          <strong>[value]</strong>
-        </div>
-        <div class="stat">
-          <span class="stat-label">[Stat label]</span>
-          <strong>[value]</strong>
-        </div>
-      </div>
-    </div>
-
-    <div class="content">
-      <div class="narrow">
-
-        <h2>The question</h2>
-        <p>
-          [What were you trying to find out? Example: Which regions invest the
-          most in education, and does higher spending line up with better results?]
-        </p>
-
-        <h2>The data</h2>
-        <p>
-          [Where the data came from (e.g. World Bank, OWID, UNESCO), the years
-          and number of countries or regions covered.]
-        </p>
-        <p>
-          In Power Query, I [describe your cleaning: removed nulls, standardized
-          country names, merged tables, etc.]. In DAX, I created [measures or
-          columns you built].
-        </p>
-
-        <h2>What the dashboard shows</h2>
-        <ul>
-          <li><strong>[Visual 1]:</strong> [what it shows]</li>
-          <li><strong>[Visual 2]:</strong> [what it shows]</li>
-          <li><strong>[Visual 3]:</strong> [what it shows]</li>
-        </ul>
-
-        <h2>Key insights</h2>
-        <ul>
-          <li>[Finding 1]</li>
-          <li>[Finding 2]</li>
-          <li>[Finding 3]</li>
-        </ul>
-
-        <h2>What I learned</h2>
-        <p>
-          [One or two sentences: what was challenging, and what you would add
-          next.]
-        </p>
-
-        <div class="links">
-          <a class="button button-primary" href="index.html#projects">← Back to projects</a>
-          <a class="button button-outline" href="https://github.com/jewelgonzalezz" target="_blank" rel="noopener noreferrer">View on GitHub ↗</a>
-        </div>
-
-      </div>
-    </div>
-  </main>
-
-  <footer>
-    <div class="container footer-inner">
-      <span>© 2026 Jewel. Built with curiosity and data.</span>
-      <a href="index.html">Back to home ↑</a>
-    </div>
-  </footer>
+<footer><div class="wrap foot"><span>© 2026 Jewel</span><a href="index.html">Home</a></div></footer>
 
 </body>
 </html>
